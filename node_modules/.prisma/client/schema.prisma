@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(cuid())
+  name            String?
+  image           String?
+  handle          String?
+  isAdmin         Boolean        @default(false)
+  isPremium       Boolean        @default(false)
+  subscriptionEnd DateTime?
+  createdAt       DateTime       @default(now())
+  favorites       UserFavorite[]
+  playlists       Playlist[]
+  donations       Donation[]
+  notifications   Notification[]
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  tracks      Track[]
+}
+
+model Artist {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  biography String?
+  imageUrl  String?
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  tracks    Track[]
+  Donation  Donation[]
+}
+
+model Track {
+  id             String          @id @default(cuid())
+  title          String
+  artistId       String
+  categoryId     String
+  album          String?
+  duration       Int // in seconds
+  audioUrl       String
+  coverUrl       String?
+  lyrics         String?
+  isActive       Boolean         @default(true)
+  playCount      Int             @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  artist         Artist          @relation(fields: [artistId], references: [id])
+  category       Category        @relation(fields: [categoryId], references: [id])
+  favorites      UserFavorite[]
+  playlistTracks PlaylistTrack[]
+}
+
+model UserFavorite {
+  id        String   @id @default(cuid())
+  userId    String
+  trackId   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track     Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, trackId])
+}
+
+model Playlist {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  isPublic    Boolean         @default(false)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tracks      PlaylistTrack[]
+}
+
+model PlaylistTrack {
+  id         String   @id @default(cuid())
+  playlistId String
+  trackId    String
+  order      Int
+  addedAt    DateTime @default(now())
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  track      Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([playlistId, trackId])
+}
+
+model Advertisement {
+  id            String          @id @default(cuid())
+  title         String
+  description   String?
+  audioUrl      String
+  imageUrl      String?
+  isActive      Boolean         @default(true)
+  frequency     Int             @default(3) // Play every N tracks
+  priority      Int             @default(1) // Higher number = higher priority
+  startDate     DateTime        @default(now())
+  endDate       DateTime?
+  playCount     Int             @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  AdPlayHistory AdPlayHistory[]
+}
+
+model AdPlayHistory {
+  id       String        @id @default(cuid())
+  adId     String
+  userId   String?
+  playedAt DateTime      @default(now())
+  ad       Advertisement @relation(fields: [adId], references: [id], onDelete: Cascade)
+}
+
+model Donation {
+  id        String   @id @default(cuid())
+  userId    String
+  artistId  String
+  amount    Float
+  message   String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artist    Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("info") // info, new_track, daily_reminder
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

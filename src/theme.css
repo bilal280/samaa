@@ -1,0 +1,98 @@
+@tailwind base;
+
+@layer base {
+    /* Light Mode (Day Mode) - Clean and bright */
+    :root {
+      --background: 0 0% 98%;
+      --foreground: 204 35% 15%;
+      --card: 0 0% 100%;
+      --card-foreground: 204 35% 15%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 204 35% 15%;
+      --primary: 72 65% 45%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 72 25% 95%;
+      --secondary-foreground: 204 35% 15%;
+      --muted: 72 15% 96%;
+      --muted-foreground: 204 20% 45%;
+      --accent: 72 65% 45%;
+      --accent-foreground: 0 0% 98%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 72 15% 90%;
+      --input: 72 15% 90%;
+      --ring: 72 65% 45%;
+      --radius: 0.75rem;
+      
+      /* Brand Colors for Light Mode */
+      --brand-primary: 72 65% 45%;
+      --brand-secondary: 72 25% 95%;
+      --brand-dark: 204 35% 15%;
+      --brand-neutral: 72 15% 90%;
+      --brand-accent: 72 45% 85%;
+      
+      /* Header specific colors */
+      --header-bg: 0 0% 100%;
+      --header-border: 72 15% 85%;
+      --header-text: 204 35% 15%;
+      --header-hover: 72 25% 95%;
+    }
+  
+    /* Dark Mode (Night Mode) - Current elegant design */
+    .dark {
+      --background: 258 6% 14%;
+      --foreground: 0 0% 98%;
+      --card: 258 8% 16%;
+      --card-foreground: 0 0% 98%;
+      --popover: 258 8% 16%;
+      --popover-foreground: 0 0% 98%;
+      --primary: 72 65% 50%;
+      --primary-foreground: 258 6% 14%;
+      --secondary: 204 35% 18%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 204 35% 18%;
+      --muted-foreground: 0 0% 70%;
+      --accent: 72 65% 50%;
+      --accent-foreground: 258 6% 14%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 204 20% 25%;
+      --input: 204 20% 25%;
+      --ring: 72 65% 50%;
+      
+      /* Brand Colors for Dark Mode */
+      --brand-primary: 72 65% 50%;
+      --brand-secondary: 204 35% 18%;
+      --brand-dark: 0 0% 98%;
+      --brand-neutral: 204 20% 25%;
+      --brand-accent: 72 45% 25%;
+      
+      /* Header specific colors */
+      --header-bg: 258 8% 16%;
+      --header-border: 204 20% 25%;
+      --header-text: 0 0% 98%;
+      --header-hover: 204 35% 18%;
+    }
+  }
+  
+  @layer base {
+    * {
+      @apply border-border;
+    }
+    body {
+      @apply bg-background text-foreground;
+    }
+  }
+  
+  .audio-player-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+  
+  .track-card-hover {
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .track-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
